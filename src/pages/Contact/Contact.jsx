@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Send, Phone, MapPin, Mail, Linkedin, Github, Instagram } from "lucide-react";
+import { Send, Phone, MapPin, Mail, Linkedin, Github } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ShimmeringBackground from "../../components/ShimmeringBackground/ShimmeringBackground";
@@ -179,29 +179,6 @@ export default function Contact() {
                     className="hover:underline"
                   >
                     github.com/ZeitDev
-                  </a>
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center justify-start w-full space-x-4">
-              <a
-                href="https://www.instagram.com/zeitler.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center bg-purple-500/10 p-4 rounded-lg h-16 w-16"
-              >
-                <Instagram className="w-8 h-8 text-teal-400" />
-              </a>
-              <div className="text-left w-full">
-                <h3 className="font-semibold text-lg">Instagram</h3>
-                <p className="text-gray-400 text-base">
-                  <a
-                    href="https://www.instagram.com/zeitler.dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline"
-                  >
-                    instagram.com/zeitler.dev
                   </a>
                 </p>
               </div>

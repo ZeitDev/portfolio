@@ -6,18 +6,21 @@ import DualPointCloudViewer from "../../components/DualPointCloudViewer";
 import confidenceUrl from "../../assets/life_science/confidence.mp4?url";
 import segTeacherUrl from "../../assets/life_science/seg_teacher.mp4?url";
 import depthTeacherUrl from "../../assets/life_science/depth_teacher.mp4?url";
+import inferenceComparisonUrl from "../../assets/life_science/inference_comparison_web.mp4?url";
 
 import goodSampleUrl from "../../assets/life_science/GoodSample_cloud.ply?url";
+import goodSampleTargetUrl from "../../assets/life_science/GoodSample_Target_cloud.ply?url";
 import badSampleUrl from "../../assets/life_science/BadSample_cloud.ply?url";
+import badSampleTargetUrl from "../../assets/life_science/BadSample_Target_cloud.ply?url";
 
 export default function LifeScience() {
   const tabs = [
-    { id: "good-sample-vs", icon: FaCube, text: "Good Sample (Pred vs GT)" },
+    { id: "good-sample-vs", icon: FaCube, text: "3D Point Cloud - Good Sample" },
     { id: "bad-sample", icon: FaCube, text: "3D Point Cloud - Bad Sample" },
     { id: "video1", icon: FaVideo, text: "Depth Teacher Pixel Confidence" },
     { id: "video2", icon: FaVideo, text: "Segmentation Teacher" },
-    { id: "video3", icon: FaVideo, text: "Depth Teacher Pixel Confidence" },
-    { id: "image", icon: FaImage, text: "Gallery" },
+    { id: "video3", icon: FaVideo, text: "Depth Teacher" },
+    { id: "video4", icon: FaVideo, text: "Combined Testset Inference" },
   ];
 
   const [activeTab, setActiveTab] = useState(tabs[0].id);
@@ -26,9 +29,9 @@ export default function LifeScience() {
   const renderContent = () => {
     switch (activeTab) {
       case "good-sample-vs":
-        return <DualPointCloudViewer key="good-sample-vs" leftUrl={goodSampleUrl} rightUrl={goodSampleUrl} cameraZ={0.125} />;
+        return <DualPointCloudViewer key="good-sample-vs" leftUrl={goodSampleUrl} rightUrl={goodSampleTargetUrl} cameraZ={0.125} />;
       case "bad-sample":
-        return <PointCloudViewer key="bad-sample" url={badSampleUrl} cameraZ={0.2} />;
+        return <DualPointCloudViewer key="bad-sample" leftUrl={badSampleUrl} rightUrl={badSampleTargetUrl} cameraZ={0.125} />;
       case "video1":
         return (
           <div className="w-full aspect-video bg-gray-900 rounded-2xl border border-gray-700 overflow-hidden shadow-xl flex justify-center items-center">
@@ -83,14 +86,22 @@ export default function LifeScience() {
             </video>
           </div>
         );
-      case "image":
+      case "video4":
         return (
-          <div className="flex items-center justify-center h-full min-h-[400px] bg-gray-800/50 rounded-2xl border border-gray-700 p-8 shadow-xl">
-            <div className="text-center">
-              <FaImage className="text-6xl text-indigo-400 mx-auto mb-4 animate-pulse" />
-              <h2 className="text-2xl font-bold text-white mb-2">Image Gallery</h2>
-              <p className="text-gray-400">Content placeholder for high-res images.</p>
-            </div>
+          <div className="w-full aspect-video bg-gray-900 rounded-2xl border border-gray-700 overflow-hidden shadow-xl flex justify-center items-center">
+            <video 
+              controls 
+              className="w-full h-full object-contain bg-black"
+              preload="auto"
+              playsInline
+              src={inferenceComparisonUrl}
+              type="video/mp4"
+              autoPlay
+              loop
+              muted
+            >
+              Your browser does not support the video tag.
+            </video>
           </div>
         );
       default:

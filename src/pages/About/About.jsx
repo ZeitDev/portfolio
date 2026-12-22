@@ -1,4 +1,4 @@
-import HeroImg from "@/assets/images/hero.png";
+import HeroImg from "@/assets/images/hero.jpg";
 // import OlovaLogo from "@/assets/images/olova.png";
 
 export default function About() {
@@ -15,16 +15,16 @@ export default function About() {
                 <img
                   src={HeroImg}
                   className="rounded-[15px] shadow block"
-                  alt="payments illustration"
-                  width={1207}
-                  height={929}
+                  alt="Léon Zeitler next to the Master's thesis poster"
+                  width={1200}
+                  height={1362}
                 />
               </div>
             </div>
 
             <div className="relative space-y-4">
               <p className="text-white">
-                I'm a Biomedical Engineering Master's student at the Hamburg University of Technology (TUHH), driven by a passion for building at the intersection of Generative AI and Simulation Engines
+                I'm a Biomedical Engineer with a Master's degree from the Hamburg University of Technology (TUHH), driven by a passion for building at the intersection of Generative AI and Simulation Engines.
               </p>
               <p className="text-white">
                 My fascination with code comes from its power to translate complex ideas into functional reality. This passion drives my work - from academic research to personal projects - where I explore new ways to create intelligent, interactive, and helpful systems.

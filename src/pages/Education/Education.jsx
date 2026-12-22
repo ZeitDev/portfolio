@@ -29,10 +29,15 @@ const EducationSection = () => {
         "Broad foundation in engineering principles, aquiring theoretical knowledge across multiple disciplines.",
     },
     {
-      degree: "M.Sc. Biomedical Engineering Science (ongoing)",
+      degree: "M.Sc. Biomedical Engineering Science",
       school: "Hamburg University of Technology",
-      achievements: ['Current Grade: 1.1 (A)'], //, 'Master Thesis: "Simultaneous instrument segmentation and depth estimation for spatial scene understanding in robot-assisted surgery"'],
-      skills: ["Intelligent Systems in Medicine", "Robotic and Navigation in Medicine", "Humanoid Robotics", "Cell and Tissue Engineering", "Regenerative Medicine", "Medical Imaging"],
+      achievements: [
+        "Final Grade: 1.1 (Germany) | Graduated with distinction",
+        "Master's Thesis: 1.0 (Germany) for \"Multi-Task Deep Learning for Surgical Vision: Knowledge Distillation for Stereo Depth Estimation and Instrument Segmentation.\" (Publication in preparation)",
+        "Project Thesis: 1.0 (Germany) for \"Implementation and Analysis of the Effects of Real-Time Full-Body Tracking in VR-Based Training.\"",
+      ],
+      skillsTitle: "Core Curriculum",
+      skills: ["Intelligent Systems in Medicine", "Intelligent Autonomous Agents and Cognitive Robotics", "Robotic and Navigation in Medicine"],
       description:
         "Developing strong analytical and critical thinking skills with various practical projects",
     },
@@ -127,15 +132,21 @@ const EducationSection = () => {
                     {edu.achievements.map((achievement, i) => (
                       <div
                         key={i}
-                        className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 flex items-center gap-2 text-sm"
+                        className="px-3 py-1 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center gap-2 text-sm"
                       >
-                        <Award className="w-4 h-4" />
+                        <Award className="w-4 h-4 shrink-0" />
                         <span>{achievement}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
+                {edu.skillsTitle && (
+                  <h4 className="text-sm font-semibold text-white flex items-center gap-2">
+                    <GraduationCap className="w-4 h-4 text-blue-300" />
+                    {edu.skillsTitle}
+                  </h4>
+                )}
                 <div className="flex flex-wrap gap-2">
                   {edu.skills.map((skill, i) => (
                     <span

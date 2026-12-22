@@ -8,24 +8,13 @@ import {
   FaCode,
   FaEnvelope,
   FaBars,
-  FaHeart
+  FaHeart,
+  FaFlask
 } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 
 export default function Header() {
   const location = useLocation();
-  const [activeLink, setActiveLink] = useState(() => {
-    const path = location.pathname.substring(1) || "home";
-    return path;
-  });
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const navLinks = [
     { id: "home", icon: FaHome, text: "Home", path: "/" },
@@ -44,7 +33,32 @@ export default function Header() {
     //   path: "/support",
     //  },
     { id: "contact", icon: FaEnvelope, text: "Connect", path: "/contact" },
+    {
+      id: "life-science",
+      icon: FaFlask,
+      text: "Life Science",
+      path: "/life-science-2026",
+    },
   ];
+
+  const getActiveId = (pathname) => {
+    const match = navLinks.find(link => link.path === pathname);
+    return match ? match.id : "home";
+  };
+
+  const [activeLink, setActiveLink] = useState(() => getActiveId(location.pathname));
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    setActiveLink(getActiveId(location.pathname));
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const currentPageText = navLinks.find(link => link.id === activeLink)?.text || 'Home';
   const currentPageIndex = navLinks.findIndex(link => link.id === activeLink);

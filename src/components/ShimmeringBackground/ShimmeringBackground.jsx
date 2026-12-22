@@ -2,7 +2,7 @@ import React from "react";
 
 const ShimmeringBackground = () => {
   return (
-    <>
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Base background */}
       <div className="absolute inset-0 bg-[#04081A]" />
 
@@ -27,7 +27,7 @@ const ShimmeringBackground = () => {
       {/* Glowing background effects */}
       <div className="absolute top-20 left-20 w-96 h-96 bg-cyan-500/10 rounded-full filter blur-3xl animate-pulse" />
       <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-500/10 rounded-full filter blur-3xl animate-pulse delay-1000" />
-    </>
+    </div>
   );
 };
 

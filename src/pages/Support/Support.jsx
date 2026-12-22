@@ -65,9 +65,9 @@ const SupportMeSection = () => {
           biomedical research.
           <br />
           <br />
-          I'm always learning, from participating in coding competitions, to
-          developing AI for my master's thesis on the future of robot-assisted
-          surgery or experimenting with new frameworks and tech like Large
+          I'm always learning, from participating in coding competitions and
+          completing my master's thesis on AI for the future of robot-assisted
+          surgery to experimenting with new frameworks and tech like Large
           Language Models.
           <br />
           <br />

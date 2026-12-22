@@ -15,10 +15,10 @@ import BlueprintArchitect from "../../assets/images/blueprintarchitect.png";
 
 const projects = [
 	{
-		status: "Active",
-		title: "Masterthesis: Spatial Scene Understanding in robot-assisted Surgery",
+		status: "Finished",
+		title: "Master's Thesis: Multi-Task Deep Learning for Surgical Vision",
 		description:
-		"Developing a Multi-Teacher, Multi-Task deep learning framework to simultaneously perform surgical instrument segmentation and depth estimation of the scene.",
+		"A single lightweight network that segments surgical instruments and estimates stereo depth at once. Distilling knowledge from two large teacher models turns interference between the tasks into a net gain, while running roughly 36x faster with 7.5x less memory than the teachers.",
 		src: masterImage,
 		color: "#4cafb5", // Adjusted to a teal shade
 		links: [

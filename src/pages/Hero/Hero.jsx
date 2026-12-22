@@ -64,7 +64,6 @@ export default function Hero() {
   const [code] = useState(`
 profile = {
     'name': 'Léon Zeitler',
-    'current': 'working on my thesis',
     'interests': [
       'deep learning',
       'large language models',

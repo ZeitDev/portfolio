@@ -10,6 +10,7 @@ import Education from "./pages/Education/Education";
 import LegalNotice from "./pages/Hidden/LegalNotice";
 import PrivacyPolicy from "./pages/Hidden/PrivacyPolicy";
 import AcsEula from "./pages/Hidden/AcsEula";
+import LifeScience from "./pages/LifeScience/LifeScience";
 import { useLocation } from "react-router-dom";
 
 import { Route, Routes } from "react-router-dom";
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/legalnotice" element={<LegalNotice />} />
           <Route path="/privacypolicy" element={<PrivacyPolicy />} />
+          <Route path="/life-science-2026" element={<LifeScience />} />
           <Route path="/acs_eula" element={<AcsEula />} />
         </Routes>
       )}
